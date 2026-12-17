@@ -3,6 +3,8 @@
 > 一张手绘风格的人生画布：把想法画成圈、连成线，让相关性自己浮现。
 > AI 只做低打扰的提示与陪练，不替你决定。
 
+**[在线体验](https://xztx-zbh.github.io/design-your-life/)** · **[GitHub 仓库](https://github.com/xztx-zbh/design-your-life)**
+
 ![screenshot](docs/screenshot.png)
 
 ## 演示
