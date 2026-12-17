@@ -1,0 +1,39 @@
+{
+  "name": "design-your-life",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "手绘风人生画布：把想法画成圈、连成线，AI 只做低打扰的相关性提示。自带 Key 接入任意 OpenAI 兼容模型。",
+  "license": "MIT",
+  "author": "Design Your Life contributors",
+  "keywords": [
+    "canvas",
+    "mindmap",
+    "hand-drawn",
+    "ai",
+    "openai-compatible",
+    "byok",
+    "react",
+    "vite",
+    "personal-growth"
+  ],
+  "scripts": {
+    "dev": "vite --port 5200",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5201",
+    "test": "vitest run",
+    "smoke": "vitest run"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Design Your Life",
+  "short_name": "Design Your Life",
+  "description": "手绘风人生画布：把想法画成圈、连成线，AI 只做低打扰的相关性提示。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#f7f3ea",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

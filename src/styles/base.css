@@ -1,0 +1,316 @@
+:root {
+  --paper: #f7f3ea;
+  --paper-soft: #fffdf7;
+  --ink: #2f2a24;
+  --ink-soft: #6d6458;
+  --ink-faint: #a49a8c;
+  --line: rgba(60, 50, 40, 0.14);
+  --accent: #5b5bd6;
+  --accent-soft: rgba(91, 91, 214, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---------- canvas ---------- */
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(80, 68, 52, 0.16) 1px, transparent 1.3px);
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.canvas.is-linking {
+  cursor: crosshair;
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.edge-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.edge path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge__main {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.edge__ghost {
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  opacity: 0.22;
+}
+
+.edge--ai .edge__main,
+.edge--ai .edge__ghost {
+  stroke: var(--accent);
+}
+
+.edge--ai .edge__main {
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+  animation: dash-flow 18s linear infinite;
+}
+
+.edge--ai .edge__ghost {
+  stroke-dasharray: 5 9;
+  opacity: 0.35;
+}
+
+.edge--pending {
+  opacity: 0.85;
+}
+
+.edge--accepted .edge__main {
+  stroke-dasharray: none;
+  animation: none;
+  opacity: 0.95;
+}
+
+.edge--accepted .edge__ghost {
+  stroke-dasharray: none;
+  opacity: 0.3;
+}
+
+.edge--preview .edge__main {
+  stroke: var(--accent);
+  stroke-dasharray: 6 6;
+}
+
+.edge__dot {
+  fill: var(--ink);
+}
+
+.edge__halo {
+  fill: none;
+  stroke: rgba(47, 42, 36, 0.16);
+  stroke-width: 12;
+}
+
+.edge__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.edge--selected .edge__main {
+  stroke-width: 2.8;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+/* ---------- nodes ---------- */
+
+.node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.node__sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.node__stroke {
+  fill: #fffdf7;
+}
+
+.node__stroke--main {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node__stroke--ghost {
+  stroke: rgba(60, 50, 40, 0.32);
+  stroke-linecap: round;
+  fill: none;
+}
+
+.node--anchor .node__stroke {
+  fill: #fbf8f0;
+}
+
+.node--anchor .node__stroke--main {
+  stroke-width: 2.1;
+}
+
+.node.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1.5px solid rgba(47, 42, 36, 0.38);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.node.is-editing::after {
+  border-style: dashed;
+  border-color: rgba(91, 91, 214, 0.55);
+}
+
+.node__text {
+  position: relative;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  width: 72%;
+  max-height: 78%;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.node--anchor .node__text {
+  -webkit-line-clamp: 3;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.node__placeholder {
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.node__editor {
+  position: absolute;
+  inset: 17% 16%;
+  width: 68%;
+  height: 66%;
+  padding: 30px 4px 4px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  resize: none;
+  z-index: 3;
+}
+
+.node__badge {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: 0 1px 2px rgba(40, 30, 20, 0.05);
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.node__handle {
+  position: absolute;
+  top: 50%;
+  right: -9px;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  padding: 0;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--paper-soft);
+  cursor: crosshair;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.node__handle::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.node:hover .node__handle,
+.node.is-selected .node__handle {
+  opacity: 1;
+}
+
